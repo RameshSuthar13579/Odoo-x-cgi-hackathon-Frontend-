@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuickDesk Animated</title>
+  <link rel="stylesheet" href="login.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+  <div class="login-container animate__animated animate__fadeInDown" id="loginContainer">
+    <h1 class="animate__animated animate__pulse animate__infinite">QuickDesk</h1>
+    <input type="text" id="username" placeholder="Enter your name" />
+    <select id="role">
+      <option value="user">User</option>
+      <option value="agent">Agent</option>
+      <option value="admin">Admin</option>
+    </select>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div class="app-container" id="appContainer" style="display:none;">
+    <header class="animate__animated animate__fadeInDown">
+      <h2>Welcome to QuickDesk</h2>
+      <nav>
+        <button onclick="showTab('dashboard')">Dashboard</button>
+        <button onclick="showTab('create')" id="createTab">Create Ticket</button>
+        <button onclick="showTab('admin')" id="adminTab">Admin Panel</button>
+        <button onclick="logout()">Logout</button>
+      </nav>
+    </header>
+
+    <main class="animate__animated animate__fadeInUp">
+      <section id="dashboard" class="tab">
+        <h3>Dashboard</h3>
+        <table id="ticketTable">
+          <thead>
+            <tr><th>Subject</th><th>Status</th><th>Assigned</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="create" class="tab" style="display:none;">
+        <h3>Create Ticket</h3>
+        <input type="text" id="subject" placeholder="Subject" />
+        <textarea id="description" placeholder="Description"></textarea>
+        <select id="category">
+          <option value="software">Software</option>
+          <option value="hardware">Hardware</option>
+          <option value="network">Network</option>
+        </select>
+        <button onclick="createTicket()">Submit</button>
+      </section>
+
+      <section id="admin" class="tab" style="display:none;">
+        <h3>Admin Panel</h3>
+        <canvas id="ticketChart" width="400" height="200"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
